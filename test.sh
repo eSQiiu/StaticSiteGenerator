@@ -1,2 +1,2 @@
 python3 -m unittest discover -s src
-# chmod +x test.sh.
+# chmod +x test.sh
