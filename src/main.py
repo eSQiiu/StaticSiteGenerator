@@ -40,6 +40,14 @@ def generate_page(from_path, template_path, dest_path):
     with open(dest_path, "w", encoding="utf-8") as f:
         f.write(page)
         
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for item in os.listdir(dir_path_content):
+        s = os.path.join(dir_path_content, item)
+        d = os.path.join(dest_dir_path, item)
+        if os.path.isdir(s):
+            generate_pages_recursive(s, template_path, d)
+        elif os.path.splitext(s)[1] == ".md":
+            generate_page(s, template_path, os.path.splitext(d)[0] + ".html")
 
 
 
@@ -47,7 +55,7 @@ def main():
     if os.path.exists("public"):
         shutil.rmtree("public")
     copy_directory("static", "public")
-    generate_page("content/index.md", "template.html", "public/index.html")
+    generate_pages_recursive("content", "template.html", "public")
 
 
 
